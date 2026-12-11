@@ -164,7 +164,7 @@ export default function WorkspaceListPage() {
       <HomeHeader activePage="Workspaces" onNavChange={() => {}} />
 
       <div style={{ display: "flex", flex: 1, overflow: "hidden" }}>
-        <Sidebar activeToolId="" onToolChange={() => {}} />
+        {/* <Sidebar activeToolId="" onToolChange={() => {}} /> */}
 
         <div
           style={{

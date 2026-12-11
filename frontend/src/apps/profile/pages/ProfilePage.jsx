@@ -311,7 +311,7 @@ export default function ProfilePage() {
             color: tokens.color.textBase,
           }}
         >
-          Crystalline<span style={{ color: tokens.color.primary }}>UML</span>
+          P<span style={{ color: tokens.color.primary }}>Uml</span>
         </h1>
       </div>
 

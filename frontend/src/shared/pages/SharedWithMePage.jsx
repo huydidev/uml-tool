@@ -185,7 +185,7 @@ export default function SharedWithMePage() {
       />
 
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
-        <Sidebar activeToolId="" onToolChange={() => {}} />
+        {/* <Sidebar activeToolId="" onToolChange={() => {}} /> */}
         <div style={{ flex: 1, overflow: 'auto', padding: tokens.space.xxl }}>
 
         {/* Title */}

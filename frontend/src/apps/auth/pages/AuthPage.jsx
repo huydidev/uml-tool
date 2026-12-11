@@ -179,7 +179,7 @@ export default function AuthPage() {
               marginBottom: 4,
             }}
           >
-            Crystalline<span style={{ color: THEME.colors.PRIMARY }}>UML</span>
+            P<span style={{ color: THEME.colors.PRIMARY }}>Uml</span>
           </h1>
           <p style={{ fontSize: 13, color: "#6b7280" }}>
             {mode === "login" ? "Chào mừng trở lại" : "Tạo tài khoản mới"}

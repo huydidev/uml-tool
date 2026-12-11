@@ -1,4 +1,4 @@
-# CrystallineUML
+# PUml
 
 Ứng dụng web hỗ trợ thiết kế sơ đồ UML / ERD cơ bản trên trình duyệt, cho phép nhập SQL DDL để sinh diagram, kéo-thả chỉnh sửa và lưu trữ bản vẽ.
 

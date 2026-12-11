@@ -345,7 +345,7 @@ export default function AdminPage() {
               color: tokens.color.textBase,
             }}
           >
-            Crystalline<span style={{ color: tokens.color.primary }}>UML</span>
+            P<span style={{ color: tokens.color.primary }}>Uml</span>
           </h1>
         </div>
         <span
@@ -387,7 +387,7 @@ export default function AdminPage() {
             Analytics Dashboard
           </h1>
           <p style={{ fontSize: tokens.font.md, color: tokens.color.textSub }}>
-            Tổng quan hoạt động của CrystallineUML
+            Tổng quan hoạt động của PUml
           </p>
         </div>
 

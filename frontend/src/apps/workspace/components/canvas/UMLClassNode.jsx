@@ -138,12 +138,12 @@ function ERDView({ id, data, selected }) {
       />
       <Handles nodeId={id} visible={(hovered || selected) && !isLocked} />
 
-      <div className={`px-3 py-2 ${THEME.bgPanel} flex justify-center items-center border-b-2 rounded-t-xl`}
+      <div className="px-3 py-2 bg-slate-50 flex justify-center items-center border-b-2 rounded-t-xl"
         style={{ borderColor }}>
         {isEditingName && !isLocked ? (
           <input
             autoFocus
-            className={`w-full text-center font-bold text-xs outline-none rounded px-1 ${THEME.bgInput} text-white`}
+            className="w-full text-center font-bold text-xs outline-none rounded px-1 bg-blue-50 text-slate-800"
             value={draftLabel}
             onChange={(e) => setDraftLabel(e.target.value.toUpperCase())}
             onBlur={() => commitLabel(draftLabel)}
@@ -154,7 +154,7 @@ function ERDView({ id, data, selected }) {
           />
         ) : (
           <div
-            className="font-bold text-xs text-white uppercase tracking-wide cursor-text select-none"
+            className="font-bold text-xs text-slate-800 uppercase tracking-wide cursor-text select-none"
             onDoubleClick={() => !isLocked && (setDraftLabel(data.label), setIsEditingName(true))}
           >
             {data.label || 'TABLE'}

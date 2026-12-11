@@ -6,7 +6,8 @@ import { Client } from '@stomp/stompjs';
 import SockJS from 'sockjs-client';
 import { useDiagramStore } from '../../../shared/store/diagramStore';
 
-const WS_URL = import.meta.env.VITE_WS_URL || 'http://localhost:8080/ws';
+const rawWsUrl = (import.meta.env.VITE_WS_URL || 'http://localhost:8080/ws').replace(/\/+$/, '');
+const WS_URL = rawWsUrl.endsWith('/ws') ? rawWsUrl : `${rawWsUrl}/ws`;
 
 // ── Convert API node format → ReactFlow format ────────────────────────
 // Server trả về { id, label, x, y, width, height, attributes[] }

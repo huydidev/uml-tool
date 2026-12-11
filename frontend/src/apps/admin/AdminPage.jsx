@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { tokens } from "../../shared/constants/Tokens";
+import Logo from "../../shared/components/Logo";
 import {
   LineChart,
   Line,
@@ -338,17 +339,7 @@ export default function AdminPage() {
             Quay lại
           </button>
           <span style={{ color: tokens.color.border }}>|</span>
-          <h1
-            onClick={() => navigate("/")}
-            style={{
-              fontSize: tokens.font.lg,
-              fontWeight: tokens.weight.bold,
-              color: tokens.color.textBase,
-              cursor: "pointer",
-            }}
-          >
-            P<span style={{ color: tokens.color.primary }}>Uml</span>
-          </h1>
+          <Logo size={22} />
         </div>
         <span
           style={{

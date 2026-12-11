@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { THEME } from "../../../shared/constants/theme";
+import Logo from "../../../shared/components/Logo";
 
 const labelStyle = {
   display: "block",
@@ -170,17 +171,9 @@ export default function AuthPage() {
       >
         {/* Logo */}
         <div style={{ textAlign: "center", marginBottom: 28 }}>
-          <h1
-            style={{
-              fontSize: 20,
-              fontWeight: 800,
-              color: "#0f172a",
-              letterSpacing: "-0.01em",
-              marginBottom: 4,
-            }}
-          >
-            P<span style={{ color: THEME.colors.PRIMARY }}>Uml</span>
-          </h1>
+          <div style={{ marginBottom: 4 }}>
+            <Logo size={22} />
+          </div>
           <p style={{ fontSize: 13, color: "#6b7280" }}>
             {mode === "login" ? "Chào mừng trở lại" : "Tạo tài khoản mới"}
           </p>

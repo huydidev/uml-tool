@@ -2,8 +2,8 @@
 // Commit 9: Thêm OnlineAvatars + hiển thị đúng tên/avatar user đang login
 
 import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
 import { THEME } from '../../../../shared/constants/theme'
+import Logo from '../../../../shared/components/Logo'
 import OnlineAvatars from './OnlineAvatars'
 
 const FILE_MENU = [
@@ -25,7 +25,6 @@ export default function EditorHeader({
   onOpenHistory,
   currentUserId,
 }) {
-  const navigate = useNavigate()
   const [fileOpen, setFileOpen] = useState(false)
   const fileRef = useRef(null)
 
@@ -54,14 +53,7 @@ export default function EditorHeader({
       <div className="flex items-center gap-2 shrink-0">
         {left}
 
-        <h1
-          onClick={() => navigate('/')}
-          title="Về trang chủ"
-          className="font-black text-sm tracking-[0.18em] shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
-          style={{ color: THEME.colors.PRIMARY }}
-        >
-          PUml
-        </h1>
+        <Logo size={22} />
 
         <span className={`w-px h-4 ${THEME.resizeBarIdle} opacity-50`} />
 

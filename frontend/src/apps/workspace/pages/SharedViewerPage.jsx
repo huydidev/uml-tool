@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { ReactFlowProvider, useReactFlow } from 'reactflow'
 import { THEME } from '../../../shared/constants/theme'
+import Logo from '../../../shared/components/Logo'
 import EditorCanvas from '../components/canvas/EditorCanvas'
 import { useDiagramStore } from '../../../shared/store/diagramStore'
 
@@ -105,14 +106,7 @@ function SharedViewerInner() {
     <div className={`w-screen h-screen flex flex-col overflow-hidden ${THEME.bgApp}`}>
       {/* Header read-only */}
       <div className={`${THEME.bgPanel} h-12 shrink-0 flex items-center px-4 gap-3 border-b ${THEME.border}`}>
-        <h1
-          onClick={() => navigate('/')}
-          title="Về trang chủ"
-          className="font-black text-sm tracking-[0.18em] cursor-pointer hover:opacity-80 transition-opacity"
-          style={{ color: THEME.colors.PRIMARY }}
-        >
-          PUml
-        </h1>
+        <Logo size={22} />
         <span className={`w-px h-4 ${THEME.resizeBarIdle} opacity-50`} />
         <span className={`text-sm font-medium ${THEME.textPrimary}`}>{title}</span>
         <span style={{

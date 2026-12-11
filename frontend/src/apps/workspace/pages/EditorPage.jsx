@@ -92,6 +92,7 @@ function EditorInner() {
         onExport={s.handleExport}
         onOpenHistory={() => s.setHistoryModalOpen((v) => !v)}
         diagramTitle={s.diagramTitle || "Untitled Diagram"}
+        onRenameTitle={s.handleRenameTitle}
         saveStatusLabel={saveStatusLabel}
         isShared={false}
         canUndo={undoStack.length > 0}

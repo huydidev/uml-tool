@@ -350,6 +350,33 @@ export function useEditorState() {
     else doManualSave(diagramTitle);
   }, [diagramTitle, doManualSave]);
 
+  const handleRenameTitle = useCallback(
+    async (newTitle) => {
+      const trimmed = newTitle.trim();
+      if (!trimmed || trimmed === diagramTitle) return;
+      store().setDiagramTitle(trimmed);
+      const currentId = diagramIdRef.current;
+      if (!currentId || !token) return;
+      setSaveStatus("saving");
+      try {
+        const res = await fetch(`/api/diagrams/${currentId}`, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ title: trimmed }),
+        });
+        if (!res.ok) throw new Error();
+        setSaveStatus("saved");
+      } catch {
+        setSaveStatus("error");
+      }
+      setTimeout(() => setSaveStatus(""), 2000);
+    },
+    [diagramTitle, token],
+  );
+
   // ── Restore version ───────────────────────────────────────────
   const handleRestoreVersion = useCallback(
     (restoredDiagram) => {
@@ -697,6 +724,7 @@ export function useEditorState() {
     scheduleAutoSave,
     doManualSave,
     handleSaveClick,
+    handleRenameTitle,
     handleRestoreVersion,
     handleNodeUpdate,
     handleNodeClick,

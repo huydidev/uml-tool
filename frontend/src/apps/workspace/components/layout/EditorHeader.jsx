@@ -16,7 +16,7 @@ const FILE_MENU = [
 export default function EditorHeader({
   left, center, right,
   onSave, onOpenShare, isShared,
-  saveStatusLabel, diagramTitle,
+  saveStatusLabel, diagramTitle, onRenameTitle,
   onExport,
   canUndo = false,
   canRedo = false,
@@ -26,7 +26,25 @@ export default function EditorHeader({
   currentUserId,
 }) {
   const [fileOpen, setFileOpen] = useState(false)
+  const [editingTitle, setEditingTitle] = useState(false)
+  const [titleDraft, setTitleDraft] = useState('')
   const fileRef = useRef(null)
+  const titleInputRef = useRef(null)
+
+  const startEditTitle = () => {
+    if (!onRenameTitle) return
+    setTitleDraft(diagramTitle || 'Untitled Diagram')
+    setEditingTitle(true)
+    setTimeout(() => {
+      titleInputRef.current?.focus()
+      titleInputRef.current?.select()
+    }, 0)
+  }
+
+  const commitTitle = () => {
+    setEditingTitle(false)
+    if (onRenameTitle) onRenameTitle(titleDraft)
+  }
 
   const userInfo = (() => {
     try { return JSON.parse(localStorage.getItem('user')); } catch { return null; }
@@ -170,9 +188,27 @@ export default function EditorHeader({
       {/* ── Giữa: title + status ── */}
       <div className="flex-1 flex items-center justify-center gap-2 min-w-0">
         {center}
-        <span className={`text-sm font-medium ${THEME.textPrimary} truncate`}>
-          {diagramTitle || 'Untitled Diagram'}
-        </span>
+        {editingTitle ? (
+          <input
+            ref={titleInputRef}
+            value={titleDraft}
+            onChange={(e) => setTitleDraft(e.target.value)}
+            onBlur={commitTitle}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') commitTitle()
+              if (e.key === 'Escape') setEditingTitle(false)
+            }}
+            className={`text-sm font-medium text-center px-2 py-0.5 rounded border outline-none ${THEME.bgInput} ${THEME.textPrimary} ${THEME.borderAccent} max-w-xs`}
+          />
+        ) : (
+          <span
+            onClick={startEditTitle}
+            title={onRenameTitle ? 'Bấm để đổi tên diagram' : undefined}
+            className={`text-sm font-medium ${THEME.textPrimary} truncate ${onRenameTitle ? 'cursor-pointer hover:underline decoration-dotted underline-offset-4' : ''}`}
+          >
+            {diagramTitle || 'Untitled Diagram'}
+          </span>
+        )}
         {saveStatusLabel && (
           <span className={`text-[10px] font-semibold shrink-0 ${saveStatusLabel.color}`}>
             {saveStatusLabel.text}

@@ -339,10 +339,12 @@ export default function AdminPage() {
           </button>
           <span style={{ color: tokens.color.border }}>|</span>
           <h1
+            onClick={() => navigate("/")}
             style={{
               fontSize: tokens.font.lg,
               fontWeight: tokens.weight.bold,
               color: tokens.color.textBase,
+              cursor: "pointer",
             }}
           >
             P<span style={{ color: tokens.color.primary }}>Uml</span>

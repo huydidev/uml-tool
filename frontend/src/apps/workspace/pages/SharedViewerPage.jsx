@@ -105,8 +105,13 @@ function SharedViewerInner() {
     <div className={`w-screen h-screen flex flex-col overflow-hidden ${THEME.bgApp}`}>
       {/* Header read-only */}
       <div className={`${THEME.bgPanel} h-12 shrink-0 flex items-center px-4 gap-3 border-b ${THEME.border}`}>
-        <h1 className="font-black text-sm tracking-[0.18em]" style={{ color: THEME.colors.PRIMARY }}>
-          Sql2Uml
+        <h1
+          onClick={() => navigate('/')}
+          title="Về trang chủ"
+          className="font-black text-sm tracking-[0.18em] cursor-pointer hover:opacity-80 transition-opacity"
+          style={{ color: THEME.colors.PRIMARY }}
+        >
+          PUml
         </h1>
         <span className={`w-px h-4 ${THEME.resizeBarIdle} opacity-50`} />
         <span className={`text-sm font-medium ${THEME.textPrimary}`}>{title}</span>

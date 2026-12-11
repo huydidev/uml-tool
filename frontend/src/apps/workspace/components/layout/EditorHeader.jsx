@@ -2,6 +2,7 @@
 // Commit 9: Thêm OnlineAvatars + hiển thị đúng tên/avatar user đang login
 
 import { useState, useRef, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { THEME } from '../../../../shared/constants/theme'
 import OnlineAvatars from './OnlineAvatars'
 
@@ -24,6 +25,7 @@ export default function EditorHeader({
   onOpenHistory,
   currentUserId,
 }) {
+  const navigate = useNavigate()
   const [fileOpen, setFileOpen] = useState(false)
   const fileRef = useRef(null)
 
@@ -53,10 +55,12 @@ export default function EditorHeader({
         {left}
 
         <h1
-          className="font-black text-sm tracking-[0.18em] shrink-0"
+          onClick={() => navigate('/')}
+          title="Về trang chủ"
+          className="font-black text-sm tracking-[0.18em] shrink-0 cursor-pointer hover:opacity-80 transition-opacity"
           style={{ color: THEME.colors.PRIMARY }}
         >
-          Sql2Uml
+          PUml
         </h1>
 
         <span className={`w-px h-4 ${THEME.resizeBarIdle} opacity-50`} />

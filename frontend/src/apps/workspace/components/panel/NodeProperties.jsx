@@ -106,7 +106,7 @@ export default function NodeProperties({ node, onClose, onUpdate }) {
           onChange={handleLabelChange}
           onBlur={commitLabel}
           onKeyDown={handleLabelKeyDown}
-          className={`${THEME.input} px-3 py-2 text-sm font-bold text-white`}
+          className={`${THEME.input} px-3 py-2 text-sm font-bold ${THEME.textPrimary}`}
           placeholder="TABLE_NAME"
         />
         <p className={`text-[9px] ${THEME.textGhost}`}>
